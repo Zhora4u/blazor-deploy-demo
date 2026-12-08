@@ -1,1 +1,21 @@
+@inherits LayoutComponentBase
+
+<div class="page-wrapper">
+    <header class="navbar">
+        <div class="brand">ASP.NET + Blazor</div>
+        <nav class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="/counter">Interaktif C#</a>
+            <a href="/api/health" target="_blank">Cek API</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        @Body
+    </main>
+
+    <footer class="footer">
+        <p>Berjalan di atas .NET 8 Runtime • Siap Deploy via MonsterASP.NET</p>
+    </footer>
+</div>
 
