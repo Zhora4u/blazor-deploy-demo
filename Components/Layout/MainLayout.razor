@@ -1,21 +1,27 @@
 @inherits LayoutComponentBase
 
-<div class="page-wrapper">
-    <header class="navbar">
-        <div class="brand">ASP.NET + Blazor</div>
-        <nav class="nav-links">
-            <a href="/">Beranda</a>
-            <a href="/counter">Interaktif C#</a>
-            <a href="/api/health" target="_blank">Cek API</a>
+<div class="rm-app">
+    <div class="ambient-glow orb-gold"></div>
+    <div class="ambient-glow orb-royal"></div>
+
+    <header class="rm-navbar">
+        <a href="/" class="rm-brand">
+            <span class="crown-icon">♛</span>
+            <span class="brand-text">REAL MADRID</span>
+        </a>
+        <nav class="rm-nav-links">
+            <a href="#trofi">Trophy Room</a>
+            <a href="#sejarah">Era Kejayaan</a>
+            <a href="#bernabeu">Bernabéu</a>
         </nav>
     </header>
 
-    <main class="content">
+    <main class="rm-main">
         @Body
     </main>
 
-    <footer class="footer">
-        <p>Berjalan di atas .NET 8 Runtime • Siap Deploy via MonsterASP.NET</p>
+    <footer class="rm-footer">
+        <div class="footer-crest">♛ HALA MADRID Y NADA MÁS</div>
+        <p>Dibangun dengan ASP.NET Core 8 & Blazor Interactive Server • 15x European Champions</p>
     </footer>
 </div>
-
