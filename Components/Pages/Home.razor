@@ -1,17 +1,144 @@
 @page "/"
+@rendermode InteractiveServer
 
-<PageTitle>Beranda - ASP.NET Blazor</PageTitle>
+<PageTitle>Real Madrid CF • Rey de Europa</PageTitle>
 
-<div class="card">
-    <span class="badge">.NET 8 Interactive Server</span>
-    <h1>Deployment ASP.NET & Blazor Berhasil!</h1>
-    <p>
-        Halaman ini dirender langsung oleh server C# tanpa menulis kode JavaScript manual.
-        Coba buka menu <strong>Interaktif C#</strong> untuk menguji eksekusi state di server secara real-time.
-    </p>
-    <div class="actions">
-        <a href="/counter" class="btn-primary">Uji Komponen Blazor</a>
-        <a href="/api/health" target="_blank" class="btn-secondary">Lihat JSON API</a>
+<section class="hero-section">
+    <div class="hero-badge animate-fade-down">
+        <span class="pulse-dot"></span> EST. 1902 • SANTIAGO BERNABÉU
     </div>
-</div>
 
+    <h1 class="hero-title animate-fade-up">
+        <span class="gold-shimmer">REY DE EUROPA</span><br />
+        Kejayaan Tanpa Batas
+    </h1>
+
+    <p class="hero-subtitle animate-fade-up delay-1">
+        Klub sepak bola tersukses abad ke-20 dan penguasa panggung Eropa dengan 15 gelar UEFA Champions League. Tradisi kemenangan, mentalitas juara, dan keanggunan Los Blancos.
+    </p>
+
+    <div class="hero-cta animate-fade-up delay-2">
+        <a href="#trofi" class="btn-royal-gold">Jelajahi Ruang Trofi</a>
+        <a href="#bernabeu" class="btn-glass-outline">Stadion Bernabéu</a>
+    </div>
+
+    <div class="stats-ribbon animate-fade-up delay-3">
+        <div class="stat-item">
+            <span class="stat-number gold-text">15</span>
+            <span class="stat-label">Champions League</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number">36</span>
+            <span class="stat-label">Gelar La Liga</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number">20</span>
+            <span class="stat-label">Copa del Rey</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number gold-text">9</span>
+            <span class="stat-label">Juara Dunia Antarklub</span>
+        </div>
+    </div>
+</section>
+
+<section id="trofi" class="trophy-section">
+    <div class="section-header">
+        <span class="section-kicker">PALMARÉS REAL</span>
+        <h2>Ruang Trofi Legendaris</h2>
+        <p>Pilih kategori kompetisi di bawah untuk menyaring koleksi gelar resmi klub secara real-time melalui Blazor C#.</p>
+    </div>
+
+    <div class="filter-tabs">
+        <button class="tab-btn @(selectedCategory == "Semua" ? "active" : "")" @onclick='() => FilterTrophies("Semua")'>Semua Gelar</button>
+        <button class="tab-btn @(selectedCategory == "Eropa" ? "active" : "")" @onclick='() => FilterTrophies("Eropa")'>Kompetisi Eropa</button>
+        <button class="tab-btn @(selectedCategory == "Domestik" ? "active" : "")" @onclick='() => FilterTrophies("Domestik")'>Spanyol (Domestik)</button>
+        <button class="tab-btn @(selectedCategory == "Dunia" ? "active" : "")" @onclick='() => FilterTrophies("Dunia")'>Kejuaraan Dunia</button>
+    </div>
+
+    <div class="trophy-grid">
+        @foreach (var item in FilteredTrophies)
+        {
+            <div class="trophy-card">
+                <div class="trophy-top">
+                    <span class="trophy-icon">@item.Icon</span>
+                    <span class="trophy-count">@item.Count<small>x</small></span>
+                </div>
+                <h3>@item.Title</h3>
+                <p>@item.Description</p>
+                <div class="trophy-tag">@item.Category</div>
+            </div>
+        }
+    </div>
+</section>
+
+<section id="sejarah" class="timeline-section">
+    <div class="section-header">
+        <span class="section-kicker">DINASTI JUARA</span>
+        <h2>Era Keemasan Los Blancos</h2>
+    </div>
+
+    <div class="era-grid">
+        <div class="era-card">
+            <span class="era-year">1956 – 1960</span>
+            <h3>Era Di Stéfano & 5 Piala Eropa</h3>
+            <p>Memenangkan lima edisi perdana Piala Eropa secara beruntun bersama Alfredo Di Stéfano, Ferenc Puskás, dan Paco Gento.</p>
+        </div>
+        <div class="era-card">
+            <span class="era-year">2000 – 2006</span>
+            <h3>Los Galácticos</h3>
+            <p>Menyatukan bintang terbaik dunia seperti Zinedine Zidane, Luís Figo, Ronaldo Nazário, dan David Beckham di Madrid.</p>
+        </div>
+        <div class="era-card">
+            <span class="era-year">2014 – 2024</span>
+            <h3>La Décima hingga La Decimoquinta</h3>
+            <p>Dominasi modern dengan hat-trick Liga Champions (2016–2018) dan enam trofi Eropa dalam satu dekade.</p>
+        </div>
+    </div>
+</section>
+
+<section id="bernabeu" class="stadium-section">
+    <div class="stadium-card">
+        <div class="stadium-content">
+            <span class="section-kicker">TEMPLE OF FOOTBALL</span>
+            <h2>Nuevo Estadio Santiago Bernabéu</h2>
+            <p>
+                Ikon arsitektur modern di jantung kota Madrid dengan atap yang dapat dibuka-tutup, lapangan rumput sistem retraktil bawah tanah, dan papan skor halo 360 derajat.
+            </p>
+            <div class="stadium-specs">
+                <div class="spec-pill">Kapasitas: <strong>85.000 Penonton</strong></div>
+                <div class="spec-pill">Atap Retraktil: <strong>15 Menit</strong></div>
+                <div class="spec-pill">Lokasi: <strong>Chamartín, Madrid</strong></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string selectedCategory = "Semua";
+
+    private record TrophyItem(string Title, int Count, string Category, string Icon, string Description);
+
+    private List<TrophyItem> allTrophies = new()
+    {
+        new("UEFA Champions League", 15, "Eropa", "🏆", "Rekor terbanyak sepanjang sejarah sepak bola Eropa, termasuk 3 gelar beruntun di era modern."),
+        new("La Liga Spanyol", 36, "Domestik", "👑", "Dominasi kompetisi kasta tertinggi Liga Spanyol sejak era awal hingga sekarang."),
+        new("FIFA Club World Cup & Intercontinental", 9, "Dunia", "🌍", "Penguasa panggung dunia sebagai klub dengan gelar juara dunia antarklub terbanyak."),
+        new("UEFA Super Cup", 6, "Eropa", "⭐", "Trofi pembuka musim Eropa yang mempertemukan juara Liga Champions dan Liga Europa."),
+        new("Copa del Rey", 20, "Domestik", "🏅", "Piala Raja Spanyol dengan momen-momen final ikonik sepanjang sejarah klub."),
+        new("Supercopa de España", 13, "Domestik", "🛡️", "Gelar Piala Super Spanyol yang diraih melalui laga-laga El Clásico penuh gengsi.")
+    };
+
+    private IEnumerable<TrophyItem> FilteredTrophies =>
+        selectedCategory == "Semua"
+            ? allTrophies
+            : allTrophies.Where(t => t.Category == selectedCategory);
+
+    private void FilterTrophies(string category)
+    {
+        selectedCategory = category;
+    }
+}
