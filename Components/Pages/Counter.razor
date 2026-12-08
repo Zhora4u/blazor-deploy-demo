@@ -1,1 +1,42 @@
+@page "/counter"
+@rendermode InteractiveServer
+
+<PageTitle>Interaktif C# - Blazor</PageTitle>
+
+<div class="card">
+    <span class="badge">SignalR WebSocket Active</span>
+    <h1>Counter Komponen C#</h1>
+    <p>Setiap klik tombol memicu method C# di server dan memperbarui DOM secara otomatis.</p>
+
+    <div class="counter-box">
+        <span class="count-number">@currentCount</span>
+    </div>
+
+    <div class="actions">
+        <button class="btn-primary" @onclick="IncrementCount">Tambah (+1)</button>
+        <button class="btn-secondary" @onclick="ResetCount">Reset</button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(lastUpdated))
+    {
+        <p class="timestamp">Terakhir dieksekusi server: @lastUpdated</p>
+    }
+</div>
+
+@code {
+    private int currentCount = 0;
+    private string lastUpdated = "";
+
+    private void IncrementCount()
+    {
+        currentCount++;
+        lastUpdated = DateTime.Now.ToString("HH:mm:ss");
+    }
+
+    private void ResetCount()
+    {
+        currentCount = 0;
+        lastUpdated = DateTime.Now.ToString("HH:mm:ss");
+    }
+}
 
